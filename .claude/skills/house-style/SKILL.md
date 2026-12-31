@@ -40,7 +40,7 @@ There is no automated backstop for these right now, only this skill's judgment, 
 ## GitHub specifics
 
 - **PR/issue titles:** derive fresh from the current diff/commit. Don't reuse a title string from an earlier PR/commit in the same session, even as a starting template. Check "does this title describe the file(s) I just diffed?" before submitting.
-- **Reviewers:** never auto-add via `--reviewer`/`requested_reviewers`. Patrick requests reviews himself via the team's Slack review-request flow when he's ready. Open PRs without reviewers.
+- **Reviewers:** never auto-add via `--reviewer`/`requested_reviewers`. Patrick requests reviews himself via the team's Slack review-request flow when he's ready. Open PRs without reviewers. The `review-loop` skill may request Copilot, never a person.
 - **New issues:** always ask first, in any org, before calling the issue-creation tool, even inside repos where PRs proceed without asking. Propose title + one-line purpose (or a full draft if wording matters) and wait for an explicit go-ahead. If a specific instruction to open one was already given ("open an issue for that"), that is the go-ahead, don't draft and then ask "shall I proceed?" a second time.
 - **PRs and comments inside a trusted org:** proceed directly, no draft-and-wait step. Outside a trusted org: draft and show first, wait for go-ahead.
 
