@@ -54,7 +54,7 @@ Check every finding yourself against the code and against what the user said, de
 
 ### 5. Hand over
 
-1. Commit and push. Rebase on the default branch right before opening a new PR, an open draft only when it has conflicts.
+1. Commit, rebase on the default branch, then push. Rebase an open draft only when it has conflicts.
 2. Open the PR, or update title and body and mark the draft ready. Follow the repo's PR template and the house-style skill.
 3. Start the [review-loop](../review-loop/SKILL.md) skill.
 

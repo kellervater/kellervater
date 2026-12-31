@@ -14,9 +14,9 @@ Drive a PR through Copilot reviews without the user in the loop: request, wait, 
 
 ## 🔄 Loop
 
-1. **Request** a Copilot review, unless one is already pending:
+1. **Request** a Copilot review, unless one is already pending. Note the ID of the latest Copilot review and the PR's head SHA first:
    `gh api -X POST repos/<owner>/<repo>/pulls/<n>/requested_reviewers -f 'reviewers[]=copilot-pull-request-reviewer[bot]'`
-2. **Wait** for a new review by `copilot-pull-request-reviewer[bot]`, newer than the last one handled. Poll `gh api repos/<owner>/<repo>/pulls/<n>/reviews` in a background wait (Monitor or an until-loop). Save API quota: first poll after 3 minutes, the next after 2 more, then once a minute.
+2. **Wait** for a new review by `copilot-pull-request-reviewer[bot]`, with a higher ID than the noted one. Poll `gh api --paginate repos/<owner>/<repo>/pulls/<n>/reviews` in a background wait (Monitor or an until-loop). Save API quota: first poll after 3 minutes, the next after 2 more, then once a minute. When the review's `commit_id` isn't the PR's current head, go back to step 1.
 3. **Read the verdict** from the review body's `### ` heading:
 
    | Verdict | Next |
@@ -25,6 +25,7 @@ Drive a PR through Copilot reviews without the user in the loop: request, wait, 
    | 🔴 any red verdict | Same as 🟡 |
    | 🔵 Needs a closer look | Handle new findings without replying or resolving, then stop |
    | 🟢 Approval recommended | Stop |
+   | None of these | Stop and report with a link to the review |
 
 4. **Handle each unresolved Copilot thread**, skipping threads the user already answered or resolved:
    - Verify the claim against the code, docs or schema. A finding can be real while its rationale is wrong.
